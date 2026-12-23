@@ -82,15 +82,85 @@ export default function Layout({ children }: { children: ReactNode }) {
       </header>
       <main>{children}</main>
       <UpdateBanner />
-      <footer className="no-print mt-16 border-t border-slate-200 py-8 text-center text-sm text-slate-500 dark:border-slate-800 dark:text-slate-400">
-        <p className="font-semibold">GEOGRAFIYA 7 — Geoinfografika: interaktiv ish platformasi · Xarita • Tadqiqot • Mantiq • Kashfiyot</p>
-        <p className="mt-1">«Geografiya — 7-sinf uchun interaktiv ish daftari» asosida · M. M. Avezov, K. A. Abduhaliqov · Toshkent, 2026</p>
-        <p className="mt-4 border-t border-slate-200 pt-4 font-semibold text-slate-700 dark:border-slate-800 dark:text-slate-300">
-          Platforma asoschisi: Abduhaliqov Kalmaxan
-        </p>
-        <p className="mt-1 text-xs text-slate-400">Versiya {__APP_VERSION__}{__APP_BUILT__ ? ` · ${__APP_BUILT__}` : ''}</p>
-      </footer>
+      <Footer />
     </div>
+  );
+}
+
+function FootLink({ to, children }: { to: string; children: ReactNode }) {
+  return (
+    <li>
+      <Link to={to} className="flex items-center gap-2 text-slate-200 transition hover:text-white">
+        <span className="h-1 w-1 rounded-full bg-ocean-400" />
+        {children}
+      </Link>
+    </li>
+  );
+}
+
+function FootCol({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <div>
+      <h3 className="mb-4 flex items-center gap-3 text-[11px] font-bold uppercase tracking-[.2em] text-ocean-400">
+        <span className="h-px w-5 bg-ocean-400/50" />
+        {title}
+      </h3>
+      {children}
+    </div>
+  );
+}
+
+function Footer() {
+  const { profile } = useAuth();
+  return (
+    <footer className="no-print mt-16 bg-[#0a1f44] text-sm text-slate-300">
+      <div className="mx-auto max-w-7xl px-4 pt-10">
+        <div className="flex flex-wrap items-start justify-between gap-4 border-b border-white/10 pb-8">
+          <div className="flex items-start gap-4">
+            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-ocean-500 to-leaf-500 text-2xl shadow-md">🌍</span>
+            <div>
+              <p className="font-display text-lg font-extrabold text-white">GEOGRAFIYA 7 · Geoinfografika</p>
+              <p className="mt-1 italic text-ocean-400">Interaktiv ish platformasi — 7-sinf geografiya ish daftarining raqamli ko‘rinishi.</p>
+              <p className="mt-1 text-xs font-semibold tracking-wide text-slate-400">Xarita • Tadqiqot • Mantiq • Kashfiyot</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="grid gap-8 py-8 sm:grid-cols-2 lg:grid-cols-3">
+          <FootCol title="Navigatsiya">
+            <ul className="space-y-3">
+              <FootLink to="/">Bosh sahifa</FootLink>
+              <FootLink to="/mavzular">Mavzular</FootLink>
+              <FootLink to="/daftar">Ish daftari</FootLink>
+              <FootLink to="/testlar">Testlar</FootLink>
+            </ul>
+          </FootCol>
+          <FootCol title="O‘rganish">
+            <ul className="space-y-3">
+              <FootLink to="/oyinlar">O‘yinlar</FootLink>
+              <FootLink to="/xaritalar">Xaritalar lab</FootLink>
+              <FootLink to="/izlanish">Izlanish</FootLink>
+              <FootLink to="/lugat">Lug‘at</FootLink>
+              <FootLink to={profile ? '/profil' : '/kirish'}>{profile ? 'Profil' : 'Kirish'}</FootLink>
+            </ul>
+          </FootCol>
+          <FootCol title="Kitob haqida">
+            <p className="font-semibold text-white">«Geografiya — 7-sinf uchun interaktiv ish daftari»</p>
+            <p className="mt-2">Mualliflar: M. M. Avezov, K. A. Abduhaliqov</p>
+            <p className="mt-1">Toshkent, 2026</p>
+          </FootCol>
+        </div>
+
+        <div className="flex flex-wrap items-end justify-between gap-3 border-t border-white/10 py-6 text-xs text-slate-400">
+          <p>© 2026 GEOGRAFIYA 7 — Geoinfografika. Barcha huquqlar himoyalangan.</p>
+          <div className="text-left sm:text-right">
+            <p><span className="font-bold text-slate-200">GEOGRAFIYA 7</span> · Interaktiv ish platformasi</p>
+            <p className="mt-1">Platforma asoschisi: Abduhaliqov Kalmaxan</p>
+            <p className="mt-1 text-slate-500">Versiya {__APP_VERSION__}{__APP_BUILT__ ? ` · ${__APP_BUILT__}` : ''}</p>
+          </div>
+        </div>
+      </div>
+    </footer>
   );
 }
 
