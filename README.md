@@ -1,6 +1,6 @@
 # GEOGRAFIYA 7 — Digital Learning Cloud
 
-«Geografiya — 7-sinf uchun interaktiv ish daftari» (M. M. Avezov, K. A. Abduholiqov, 2026) asosidagi web-platforma.
+«Geografiya — 7-sinf uchun interaktiv ish daftari» (M. M. Avezov, K. A. Abduhaliqov, 2026) asosidagi web-platforma.
 Kitobning I–V boblaridagi barcha mavzular to‘liq ishlaydi.
 
 ## Texnologiyalar

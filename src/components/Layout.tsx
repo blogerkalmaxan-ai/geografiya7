@@ -82,7 +82,7 @@ export default function Layout({ children }: { children: ReactNode }) {
       <main>{children}</main>
       <footer className="no-print mt-16 border-t border-slate-200 py-8 text-center text-sm text-slate-500 dark:border-slate-800 dark:text-slate-400">
         <p className="font-semibold">GEOGRAFIYA 7 — Geoinfografika: interaktiv ish platformasi · Xarita • Tadqiqot • Mantiq • Kashfiyot</p>
-        <p className="mt-1">«Geografiya — 7-sinf uchun interaktiv ish daftari» asosida · M. M. Avezov, K. A. Abduholiqov · Toshkent, 2026</p>
+        <p className="mt-1">«Geografiya — 7-sinf uchun interaktiv ish daftari» asosida · M. M. Avezov, K. A. Abduhaliqov · Toshkent, 2026</p>
         <p className="mt-4 border-t border-slate-200 pt-4 font-semibold text-slate-700 dark:border-slate-800 dark:text-slate-300">
           Platforma asoschisi: Abduhaliqov Kalmaxan
         </p>
